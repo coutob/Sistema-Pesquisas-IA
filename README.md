@@ -54,6 +54,3 @@ projeto_ed1/
 - **IA local**: usei a API REST do Ollama (`http://127.0.0.1:11434/api/generate`) com `urllib.request` na função `gerar_tags` para extrair palavras-chave em JSON a partir do nome do produto ou da busca.
 - **Persistência zero**: todo o catálogo fica em memória RAM (`produtos` e `tabela`), facilitando testes rápidos sem depender de arquivos externos.
 - **Fallback**: quando o Ollama está offline ou não responde, a função `tags_simples` extrai palavras-chave do próprio texto filtrando pontuação e *stopwords*.
-
----
-*Feito por um estudante curioso que ainda tem muito a aprender, mas já deu os primeiros passos na união de estruturas de dados e IA.*
