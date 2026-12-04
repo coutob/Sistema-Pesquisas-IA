@@ -44,8 +44,8 @@ def buscar_tag(tag):
 # plano B: pega as palavras do proprio texto
 def tags_simples(texto):
     palavras = texto.lower().replace(",", " ").replace(".", " ").replace("-", " ").split()
-    stopwords = ["para", "com", "sem", "por", "dos", "das", "uma", "uns", "que", "mais", "manga"]
-    return [p for p in palavras if len(p) > 2 and p not in stopwords]
+    ignoradas = ["para", "com", "sem", "por", "dos", "das", "uma", "uns", "que", "mais", "manga"]
+    return [p for p in palavras if len(p) > 2 and p not in ignoradas]
 
 
 # pede pra IA (ollama) gerar as tags
