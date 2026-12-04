@@ -37,14 +37,6 @@ def buscar_tag(tag):
             return item[1]
     return []
 
-
-# plano B: pega as palavras do proprio texto
-def tags_simples(texto):
-    palavras = texto.lower().replace(",", " ").replace(".", " ").replace("-", " ").split()
-    ignoradas = ["para", "com", "sem", "por", "dos", "das", "uma", "uns", "que", "mais", "manga"]
-    return [p for p in palavras if len(p) > 2 and p not in ignoradas]
-
-
 # IA
 def gerar_tags(texto, max_tags=5):
     prompt = (f"Extraia de 2 a {max_tags} palavras-chave curtas e diretas sobre este produto ou busca: '{texto}'. "
