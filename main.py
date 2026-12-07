@@ -17,11 +17,11 @@ def inserir(tag, produto):
     tag = tag.strip().lower()
     posicao = hash_tag(tag)
     for item in tabela[posicao]:
-        if item[0] == tag:  # tag ja existe nesse bucket
+        if item[0] == tag: 
             if produto not in item[1]:
                 item[1].append(produto)
             return
-    tabela[posicao].append([tag, [produto]])  # tag nova (ou colisao)
+    tabela[posicao].append([tag, [produto]])
 
 
 def buscar_tag(tag):
@@ -53,8 +53,8 @@ def gerar_tags(texto, max_tags=5):
 
 
 def buscar(tags):
-    pontos = {}  # id -> quantidade de tags que bateram
-    achados = {}  # id -> produto
+    pontos = {} 
+    achados = {}
     for tag in tags:
         for p in buscar_tag(tag):
             if p["id"] in pontos:
@@ -62,7 +62,7 @@ def buscar(tags):
             else:
                 pontos[p["id"]] = 1
                 achados[p["id"]] = p
-    # sistema de pontos
+                
     ids = sorted(pontos, key=lambda i: pontos[i], reverse=True)
     return [achados[i] for i in ids]
 
@@ -95,7 +95,6 @@ while True:
     elif op == "2":
         consulta = input("O que procura? ")
         tags = gerar_tags(consulta, 4)
-        # separa tags com mais de uma palavra (ex: "cafe preto" vira "cafe" e "preto")
         tags = [t for tag in tags for t in tag.split() if t]
         print("Tags da busca:", tags)
         resultado = buscar(tags)
