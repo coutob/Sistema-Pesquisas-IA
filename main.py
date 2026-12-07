@@ -67,7 +67,7 @@ def buscar(tags):
     return [achados[i] for i in ids]
 
 
-proximo_id = 1
+id = 1
 
 print("=== CATALOGO COM TABELA HASH ===")
 print("Os produtos ficam so na memoria (somem ao fechar o programa)")
@@ -85,8 +85,8 @@ while True:
         print("Gerando tags com a IA...")
         tags = gerar_tags(nome + " ")
         print("Tags:", tags)
-        produto = {"id": proximo_id, "nome": nome, "tags": tags}
-        proximo_id += 1
+        produto = {"id": id, "nome": nome, "tags": tags}
+        id += 1
         produtos.append(produto)
         for t in tags:
             inserir(t, produto)
